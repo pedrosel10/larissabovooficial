@@ -47,6 +47,13 @@ html {
 	background: #491c25;
 }
 
+/* sem "elástico" ao puxar além do topo/fim: o navegador do Instagram mostra
+   a cor dele (branco) nessa área e ignora a nossa */
+html,
+body {
+	overscroll-behavior-y: none;
+}
+
 html,
 body {
 	margin: 0;
