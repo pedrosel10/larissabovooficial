@@ -13,7 +13,7 @@ const temMouse = matchMedia('(hover: hover) and (pointer: fine)').matches;
 /* ---------- 1. Tela de carregamento ---------- */
 (function telaDeCarregamento() {
 	const tela = document.getElementById('preloader');
-	if (!tela) return;
+	if (!tela) { setTimeout(() => dispatchEvent(new Event('abertura-concluida'))); return; }
 
 	const texto = 'LARISSA BOVO';
 	const faixas = [...tela.children];
@@ -54,7 +54,7 @@ const temMouse = matchMedia('(hover: hover) and (pointer: fine)').matches;
 		// pequena pausa para o nome ser lido inteiro antes de abrir
 		setTimeout(() => {
 			tela.classList.add('saindo');
-			setTimeout(() => tela.remove(), 1300);
+			setTimeout(() => { tela.remove(); dispatchEvent(new Event('abertura-concluida')); }, 1300);
 		}, 400);
 	}
 
@@ -87,7 +87,8 @@ const temMouse = matchMedia('(hover: hover) and (pointer: fine)').matches;
 })();
 
 /* ---------- 2. Partículas douradas ---------- */
-(function particulas() {
+// criadas só depois da abertura, para não disputar processamento com o carregamento
+addEventListener('abertura-concluida', function particulas() {
 	if (menosMovimento) return;
 	const caixa = document.createElement('div');
 	caixa.className = 'fadas';
@@ -109,7 +110,7 @@ const temMouse = matchMedia('(hover: hover) and (pointer: fine)').matches;
 		caixa.appendChild(fada);
 	}
 	document.body.appendChild(caixa);
-})();
+}, { once: true });
 
 /* ---------- 3. Cards ---------- */
 (function cards() {
@@ -372,28 +373,41 @@ const temMouse = matchMedia('(hover: hover) and (pointer: fine)').matches;
 	redimensionar();
 
 	// SVG extrudado em ouro polido
+	// As letras são montadas aos poucos (em fatias de ~8 ms) para não travar a página
 	new THREE.SVGLoader().load('/autoridade%20soberana.svg', (data) => {
+		const materiais = new Map(); // um material por cor, reaproveitado
+		const formas = [];
 		data.paths.forEach((path) => {
-			const material = new THREE.MeshStandardMaterial({
-				color: path.color || 0xc59b63,
-				metalness: 0.95,
-				roughness: 0.08,
-				side: THREE.DoubleSide,
-			});
-			THREE.SVGLoader.createShapes(path).forEach((forma) => {
+			const cor = path.color ? path.color.getHex() : 0xc59b63;
+			if (!materiais.has(cor)) {
+				materiais.set(cor, new THREE.MeshStandardMaterial({ color: cor, metalness: 0.95, roughness: 0.08, side: THREE.DoubleSide }));
+			}
+			THREE.SVGLoader.createShapes(path).forEach((forma) => formas.push([forma, materiais.get(cor)]));
+		});
+
+		let n = 0;
+		(function montar() {
+			const inicio = performance.now();
+			while (n < formas.length && performance.now() - inicio < 8) {
+				const [forma, material] = formas[n++];
 				const geo = new THREE.ExtrudeGeometry(forma, {
 					depth: 3.5,
+					curveSegments: 8,
 					bevelEnabled: true,
-					bevelSegments: 5,
+					bevelSegments: 3,
 					steps: 1,
 					bevelSize: 1.2,
 					bevelThickness: 1.2,
 				});
 				geo.scale(1, -1, 1);
 				grupo.add(new THREE.Mesh(geo, material));
-			});
-		});
+			}
+			if (n < formas.length) setTimeout(montar, 0);
+			else terminar();
+		})();
+	});
 
+	function terminar() {
 		const box = new THREE.Box3().setFromObject(grupo);
 		const centro = box.getCenter(new THREE.Vector3());
 		grupo.children.forEach((m) => m.position.sub(centro));
@@ -401,7 +415,7 @@ const temMouse = matchMedia('(hover: hover) and (pointer: fine)').matches;
 		ajustarEscala();
 		sujo = true;
 		dispatchEvent(new Event('logo-pronta'));
-	});
+	}
 
 	// Desktop: gira levemente com o mouse e a luz acompanha
 	let alvoX = 0;
