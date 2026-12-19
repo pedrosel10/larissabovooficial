@@ -42,15 +42,20 @@
 	box-sizing: border-box;
 }
 
+html {
+	/* roxo do topo da foto: aparece quando o navegador puxa a página além das bordas */
+	background: #491c25;
+}
+
 html,
 body {
 	margin: 0;
-	background: var(--fundo);
 	color: #fff;
 	-webkit-text-size-adjust: 100%;
 }
 
 body {
+	background: var(--fundo);
 	font-family: var(--sans);
 	overflow-x: hidden;
 	-webkit-font-smoothing: antialiased;

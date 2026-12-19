@@ -38,33 +38,52 @@ const temMouse = matchMedia('(hover: hover) and (pointer: fine)').matches;
 		letrasPorFaixa.push(letras);
 	});
 
-	// Letras aparecem em ordem aleatória
+	/* Ordem fixa, sem depender de relógio:
+	   1. fundo das faixas (já está no HTML)
+	   2. fonte do texto carregada → letras aparecem uma a uma
+	   3. última letra totalmente visível
+	   4. página carregada + logo 3D pronta + fontes da página → faixas sobem */
 	const total = letrasPorFaixa[0].length;
 	const ordem = [...Array(total).keys()].sort(() => Math.random() - 0.5);
-	ordem.forEach((n, passo) => {
-		setTimeout(() => letrasPorFaixa.forEach((l) => l[n].classList.add('visivel')), 150 + passo * 85);
-	});
-
-	// Sai quando: texto completo + página carregada + logo 3D pronta (ou 5 s, no máximo)
 	const pronto = { texto: false, pagina: false, logo: false, fontes: false };
 	let saiu = false;
-	function tentarSair(forcar) {
-		if (saiu || (!forcar && !(pronto.texto && pronto.pagina && pronto.logo && pronto.fontes))) return;
+
+	function tentarSair() {
+		if (saiu || !(pronto.texto && pronto.pagina && pronto.logo && pronto.fontes)) return;
 		saiu = true;
-		tela.classList.add('saindo');
-		setTimeout(() => tela.remove(), 1300);
+		// pequena pausa para o nome ser lido inteiro antes de abrir
+		setTimeout(() => {
+			tela.classList.add('saindo');
+			setTimeout(() => tela.remove(), 1300);
+		}, 400);
 	}
 
-	setTimeout(() => { pronto.texto = true; tentarSair(); }, 150 + total * 85 + 400);
-	addEventListener('load', () => { pronto.pagina = true; tentarSair(); });
-	// só revela a página com todas as fontes certas já prontas
+	function mostrarLetras() {
+		ordem.forEach((n, passo) => {
+			setTimeout(() => letrasPorFaixa.forEach((l) => l[n].classList.add('visivel')), passo * 85);
+		});
+		// o texto conta como pronto quando a última letra terminou de aparecer
+		// (última letra entra em (total-1)*85 ms e leva 350 ms para aparecer)
+		setTimeout(() => { pronto.texto = true; tentarSair(); }, (total - 1) * 85 + 400);
+	}
+
+	// espera a fonte do nome antes de mostrar qualquer letra (sem trocar de fonte no meio)
+	const fonteDoNome = '400 20px "Noto Serif Display"';
+	(document.fonts.check(fonteDoNome) ? Promise.resolve() : document.fonts.load(fonteDoNome))
+		.catch(() => {})
+		.then(() => requestAnimationFrame(mostrarLetras));
+
+	if (document.readyState === 'complete') pronto.pagina = true;
+	else addEventListener('load', () => { pronto.pagina = true; tentarSair(); });
+	addEventListener('logo-pronta', () => { pronto.logo = true; tentarSair(); });
 	Promise.all([
 		document.fonts.load('italic 300 40px "Noto Serif Display"'),
 		document.fonts.load('300 16px "Epilogue"'),
 		document.fonts.load('500 16px "Epilogue"'),
-	]).finally(() => { pronto.fontes = true; tentarSair(); });
-	addEventListener('logo-pronta', () => { pronto.logo = true; tentarSair(); });
-	setTimeout(() => tentarSair(true), 5000);
+	]).catch(() => {}).then(() => { pronto.fontes = true; tentarSair(); });
+
+	// segurança: se a logo 3D falhar (sem WebGL, por exemplo), não prende a página
+	addEventListener('load', () => setTimeout(() => { pronto.logo = true; tentarSair(); }, 4000));
 })();
 
 /* ---------- 2. Partículas douradas ---------- */
