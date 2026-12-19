@@ -299,7 +299,19 @@ const temMouse = matchMedia('(hover: hover) and (pointer: fine)').matches;
 	camera.position.set(0, 0, 550);
 
 	const render = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: 'high-performance' });
-	render.setPixelRatio(Math.min(devicePixelRatio, 3));
+	render.setPixelRatio(Math.min(devicePixelRatio, 2));
+
+	// GPU "de mentira" (renderização por software, como nas ferramentas de teste):
+	// desenha a logo parada, sem animação, para não travar a página
+	let semGPU = false;
+	try {
+		const gl = render.getContext();
+		const info = gl.getExtension('WEBGL_debug_renderer_info');
+		const nome = info ? gl.getParameter(info.UNMASKED_RENDERER_WEBGL) : '';
+		semGPU = /swiftshader|llvmpipe|software|basic render/i.test(nome);
+	} catch (e) {}
+	// marca que algo mudou e a cena precisa ser redesenhada
+	let sujo = true;
 	render.toneMapping = THREE.ACESFilmicToneMapping;
 	render.toneMappingExposure = 1.15;
 	caixa.appendChild(render.domElement);
@@ -309,6 +321,7 @@ const temMouse = matchMedia('(hover: hover) and (pointer: fine)').matches;
 	pmrem.compileEquirectangularShader();
 	new THREE.TextureLoader().load('/assets/ambiente-logo.jpg', (tex) => {
 		cena.environment = pmrem.fromEquirectangular(tex).texture;
+		sujo = true;
 		tex.dispose();
 		pmrem.dispose();
 	});
@@ -353,6 +366,7 @@ const temMouse = matchMedia('(hover: hover) and (pointer: fine)').matches;
 		camera.updateProjectionMatrix();
 		render.setSize(w, h);
 		ajustarEscala();
+		sujo = true;
 	}
 	new ResizeObserver(redimensionar).observe(caixa);
 	redimensionar();
@@ -385,6 +399,7 @@ const temMouse = matchMedia('(hover: hover) and (pointer: fine)').matches;
 		grupo.children.forEach((m) => m.position.sub(centro));
 		box.getSize(tamanho);
 		ajustarEscala();
+		sujo = true;
 		dispatchEvent(new Event('logo-pronta'));
 	});
 
@@ -403,6 +418,7 @@ const temMouse = matchMedia('(hover: hover) and (pointer: fine)').matches;
 			luzMouse.position.x = mx * 220;
 			luzMouse.position.y = -my * 220 + 80;
 			contornoDir.position.x = 200 + mx * 100;
+			sujo = true;
 		});
 	}
 
@@ -414,14 +430,23 @@ const temMouse = matchMedia('(hover: hover) and (pointer: fine)').matches;
 		requestAnimationFrame(quadro);
 		if (!visivel) return;
 
+		if (semGPU) {
+			// sem GPU: só redesenha quando algo muda (carregou, mudou de tamanho)
+			if (sujo) { sujo = false; render.render(cena, camera); }
+			return;
+		}
+
 		// varredura de luz a cada 4 s
 		const p = ((tempo / 1000) % 4) / 4;
+		let luzAtiva = false;
 		if (p < 0.4) {
 			const t = p / 0.4;
 			flare.position.x = -400 + t * t * (3 - 2 * t) * 800;
 			flare.intensity = Math.sin(t * Math.PI) * 10;
-		} else {
+			luzAtiva = true;
+		} else if (flare.intensity !== 0) {
 			flare.intensity = 0;
+			luzAtiva = true; // um último quadro para apagar a luz
 		}
 
 		// celular: gira no eixo X com a rolagem
@@ -429,8 +454,15 @@ const temMouse = matchMedia('(hover: hover) and (pointer: fine)').matches;
 			alvoY = 0;
 			alvoX = -scrollY * 0.0008;
 		}
-		grupo.rotation.y += (alvoY - grupo.rotation.y) * 0.04;
-		grupo.rotation.x += (alvoX - grupo.rotation.x) * 0.04;
+		const dy = alvoY - grupo.rotation.y;
+		const dx = alvoX - grupo.rotation.x;
+		const girando = Math.abs(dx) > 0.0002 || Math.abs(dy) > 0.0002;
+		grupo.rotation.y += dy * 0.04;
+		grupo.rotation.x += dx * 0.04;
+
+		// logo parada e sem varredura de luz: não gasta processamento
+		if (!luzAtiva && !girando && !sujo) return;
+		sujo = false;
 		render.render(cena, camera);
 	}
 	requestAnimationFrame(quadro);
