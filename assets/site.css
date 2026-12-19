@@ -1,0 +1,955 @@
+/* =========================================================
+   Larissa Bovo · página de links
+   ========================================================= */
+
+/* ---------- Fontes ---------- */
+@font-face {
+	font-family: "Noto Serif Display";
+	font-style: italic;
+	font-weight: 300;
+	font-display: block;
+	src: url("/assets/fonts/NotoSerifDisplay_ExtraCondensed-LightItalic.woff2") format("woff2");
+}
+
+@font-face {
+	font-family: "Epilogue";
+	font-weight: 300;
+	font-display: block;
+	src: url("/assets/fonts/Epilogue-Light.woff2") format("woff2");
+}
+
+@font-face {
+	font-family: "Epilogue";
+	font-weight: 500;
+	font-display: block;
+	src: url("/assets/fonts/Epilogue-Medium.woff2") format("woff2");
+}
+
+/* ---------- Base ---------- */
+:root {
+	--fundo: #180408;
+	--vinho: #5b1730;
+	--dourado: #c59b63;
+	--serif: "Noto Serif Display", serif;
+	--sans: "Epilogue", sans-serif;
+	--seta-escura: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231a0a0f'%3E%3Ccircle cx='12' cy='12' r='11.25' stroke-opacity='.38'/%3E%3Cpath d='M8 12h8M13 9l3 3-3 3' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+	--seta-clara: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff'%3E%3Ccircle cx='12' cy='12' r='11.25' stroke-opacity='.38'/%3E%3Cpath d='M8 12h8M13 9l3 3-3 3' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html,
+body {
+	margin: 0;
+	background: var(--fundo);
+	color: #fff;
+	-webkit-text-size-adjust: 100%;
+}
+
+body {
+	font-family: var(--sans);
+	overflow-x: hidden;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+p {
+	margin: 0;
+}
+
+/* ---------- Topo (foto + logo 3D + subtítulo) ---------- */
+.pagina {
+	position: relative;
+	/* --topo: onde a logo começa. A foto sobe junto, para o rosto não ficar atrás da logo */
+	--topo: clamp(150px, 100vh - 650px, 378px);
+	background: var(--fundo) url("/wp-content/uploads/2026/01/deskl01_1-5.webp") center calc(var(--topo) - 378px) / 1800px auto no-repeat;
+}
+
+/* Arte "links links links" no pé da página */
+.pagina::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: url("/wp-content/uploads/2026/01/linkslinkslinks-1.webp") bottom center / 1900px auto no-repeat;
+	pointer-events: none;
+}
+
+.conteudo {
+	position: relative;
+	width: min(1200px, 100% - 40px);
+	margin: 0 auto;
+	padding: var(--topo) 0 400px;
+}
+
+.logo-3d {
+	position: relative;
+	width: 100%;
+	max-width: 1100px;
+	aspect-ratio: 438 / 144;
+	margin: 0 auto;
+}
+
+/* o canvas não pode influenciar a altura da caixa */
+.logo-3d canvas {
+	position: absolute;
+	inset: 0;
+}
+
+.subtitulo {
+	/* sobe por cima da área vazia do canvas da logo; 2 linhas equilibradas */
+	max-width: 600px;
+	margin: -48px auto 0;
+	text-align: center;
+	text-wrap: balance;
+	font-size: 20px;
+	font-weight: 350;
+	line-height: 1.4;
+	color: #f6f4f0;
+}
+
+/* ---------- Grade de cards ---------- */
+.cards {
+	display: grid;
+	grid-template-columns: repeat(2, 1fr);
+	gap: 20px;
+	margin-top: 36px;
+}
+
+.card {
+	/* tom padrão: card escuro, botão branco */
+	--anel: rgba(255, 255, 255, 0.28);
+	--veu: rgba(12, 4, 7, 0.42);
+	--titulo: #fff;
+	--btn-fundo: #fff;
+	--btn-texto: #1a0a0f;
+	--seta: var(--seta-escura);
+
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: flex-start;
+	gap: 14px;
+	min-height: 203px;
+	padding: 10px 10px 10px 45px;
+	border: 1px solid var(--anel);
+	border-radius: 18px;
+	background-color: #1d1416;
+	background-repeat: no-repeat;
+	background-size: cover;
+	background-position: top right;
+	background-clip: padding-box;
+	box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.55);
+	color: inherit;
+	font: inherit;
+	text-align: left;
+	text-decoration: none;
+	cursor: pointer;
+	-webkit-tap-highlight-color: transparent;
+	/* camada própria: anima liso e mantém o traço dos títulos igual ao da versão antiga */
+	will-change: transform;
+}
+
+/* degradê do lado do texto, para o título não brigar com a foto */
+.card::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	border-radius: inherit;
+	background: linear-gradient(90deg, var(--veu) 0%, transparent 55%);
+	pointer-events: none;
+}
+
+.card > * {
+	position: relative;
+}
+
+.card:focus-visible {
+	outline: 2px solid #fff;
+	outline-offset: 3px;
+}
+
+.card h2 {
+	font-family: var(--serif);
+	font-style: italic;
+	font-weight: 800;
+	font-size: 40px;
+	line-height: 1.05;
+	color: var(--titulo);
+	text-wrap: balance;
+}
+
+/* Botão: pílula + mini círculo com seta */
+.btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	padding: 5px 5px 5px 16px;
+	border: 1px solid var(--btn-fundo);
+	border-radius: 999px;
+	background: var(--btn-fundo);
+	color: var(--btn-texto);
+	font-family: var(--sans);
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.14em;
+	line-height: 1;
+	text-transform: uppercase;
+	box-shadow: 0 4px 14px -8px rgba(0, 0, 0, 0.45);
+	transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.btn span {
+	margin-right: -0.14em; /* compensa o espaço após a última letra */
+	text-box: trim-both cap alphabetic; /* centraliza pelas maiúsculas */
+}
+
+@supports not (text-box: trim-both cap alphabetic) {
+	.btn span {
+		transform: translateY(0.09em);
+	}
+}
+
+.btn::after {
+	content: "";
+	flex: none;
+	width: 22px;
+	height: 22px;
+	background: var(--seta) center / contain no-repeat;
+	transition: transform 0.25s ease;
+}
+
+.card:active .btn {
+	transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.card:hover .btn {
+		filter: brightness(1.08);
+	}
+
+	.card:hover .btn::after {
+		transform: translateX(2px);
+	}
+}
+
+/* brilho que segue o mouse (desktop) */
+.card .reflexo {
+	position: absolute;
+	inset: 0;
+	border-radius: inherit;
+	pointer-events: none;
+	opacity: 0;
+	mix-blend-mode: overlay;
+	transition: opacity 0.3s ease;
+}
+
+/* ---------- Cards: tons e fotos ---------- */
+.card-claro {
+	--veu: rgba(255, 255, 255, 0.55);
+	--titulo: #000;
+	--btn-fundo: #141012;
+	--btn-texto: #fff;
+	--seta: var(--seta-clara);
+}
+
+.c-aplicar {
+	--veu: transparent;
+	--titulo: var(--vinho);
+	--btn-fundo: var(--vinho);
+	--btn-texto: #fff;
+	--seta: var(--seta-clara);
+	background-color: #e7e5e1;
+	background-image: url("/wp-content/uploads/2026/12/aplicar-sessao-desktop.webp?v=2");
+	background-position: right center;
+	/* card principal: brilho difuso vinho, no tom do botão */
+	box-shadow:
+		0 0 34px 4px rgba(122, 31, 64, 0.75),
+		0 0 80px 18px rgba(91, 23, 48, 0.55),
+		0 10px 30px -12px rgba(0, 0, 0, 0.55);
+}
+
+.c-genesis {
+	background-image: url("/wp-content/uploads/2026/03/genesis-1.webp");
+}
+
+.c-guia {
+	background-image: url("/wp-content/uploads/2026/05/guia.webp");
+}
+
+.c-prisma-imersao {
+	background-image: url("/wp-content/uploads/2026/04/prismaimersao.webp");
+}
+
+.c-prisma-consultoria {
+	background-image: url("/wp-content/uploads/2026/03/prisma.webp");
+}
+
+.c-desafio {
+	background-image: url("/wp-content/uploads/2026/12/desafio-autoridade-7d.webp?v=3");
+	background-position: left center;
+}
+
+.c-arsenal {
+	--veu: transparent;
+	--titulo: #1c1410;
+	--faixa: 22px;
+	background-color: #efe3cf;
+	background-image: url("/wp-content/uploads/2026/12/arsenal-looks-verao-desktop.webp?v=2");
+	background-position: right center;
+	padding-bottom: var(--faixa);
+}
+
+.c-youtube {
+	background-image: url("/wp-content/uploads/2026/01/youtube.webp");
+}
+
+.c-imersoes {
+	background-image: url("/wp-content/uploads/2026/01/imersoes.webp");
+}
+
+/* Cards com faixa embaixo (Aplicar e Arsenal) */
+.c-aplicar {
+	--faixa: 22px;
+	padding-bottom: var(--faixa);
+}
+
+@media (max-width: 768px) {
+	.card.c-aplicar {
+		min-height: 172px; /* mesma altura do card do Arsenal */
+		padding-bottom: var(--faixa);
+	}
+}
+
+/* Faixa do Aplicar: preta com letras brancas */
+.c-aplicar .faixa {
+	background: #141012;
+	color: #fff;
+}
+
+/* Faixa amarela no pé do card */
+.faixa {
+	position: absolute !important;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	height: var(--faixa);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 10px;
+	border-radius: 0 0 17px 17px;
+	background: #f3cf5a;
+	color: #3a2a06;
+	font-size: 8.5px;
+	font-weight: 600;
+	letter-spacing: 0.32em;
+	line-height: 1;
+	text-transform: uppercase;
+	pointer-events: none;
+}
+
+.faixa::before,
+.faixa::after {
+	content: "";
+	width: 4px;
+	height: 4px;
+	border-radius: 50%;
+	background: currentColor;
+	opacity: 0.55;
+}
+
+/* Aviso "Em breve" ao lado do botão */
+.aviso {
+	position: absolute;
+	left: calc(100% + 12px);
+	top: 50%;
+	transform: translate(-6px, -50%);
+	padding: 7px 12px;
+	border-radius: 999px;
+	background: #fff;
+	color: #1a0a0f;
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	white-space: nowrap;
+	box-shadow: 0 6px 18px -6px rgba(0, 0, 0, 0.5);
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.aviso::after {
+	content: "";
+	position: absolute;
+	right: 100%;
+	top: 50%;
+	transform: translateY(-50%);
+	border: 5px solid transparent;
+	border-right-color: #fff;
+}
+
+.aviso.visivel {
+	opacity: 1;
+	transform: translate(0, -50%);
+}
+
+.btn {
+	position: relative;
+}
+
+/* ---------- Celular ---------- */
+@media (max-width: 768px) {
+	.pagina {
+		background-position: top center;
+		background-size: 1000px auto;
+	}
+
+	.pagina::before {
+		background-size: 990px auto;
+	}
+
+	.conteudo {
+		width: calc(100% - 50px);
+		padding: 244px 0 250px; /* celular mantém a posição de antes */
+	}
+
+	.logo-3d {
+		max-width: none;
+	}
+
+	.subtitulo {
+		max-width: min(290px + (100vw - 375px) * 0.6, 440px);
+		margin: 11px auto 0;
+		font-size: 16px;
+		line-height: 1.45;
+		text-wrap: balance;
+	}
+
+	.cards {
+		grid-template-columns: 1fr;
+		gap: 10px;
+		margin-top: 26px;
+	}
+
+	.card {
+		min-height: 152px;
+		padding: 0 0 0 22px;
+	}
+
+	.card h2 {
+		font-size: 25px;
+	}
+
+	.btn {
+		font-size: 11.5px;
+		padding: 6px 6px 6px 18px;
+	}
+
+	.btn::after {
+		width: 26px;
+		height: 26px;
+	}
+
+	.c-aplicar {
+		background-image: url("/wp-content/uploads/2026/12/aplicar-sessao.webp?v=2");
+		background-position: left center;
+	}
+
+	.c-arsenal {
+		min-height: calc(152px + var(--faixa));
+		padding-bottom: var(--faixa);
+		background-image: url("/wp-content/uploads/2026/12/arsenal-looks-verao.webp?v=5");
+		background-position: 55% center;
+	}
+}
+
+/* ---------- Animações dos cards ---------- */
+/* Desktop: entrada com leve inclinação (o JS marca .entrou em sequência) */
+.js .cards.anima-entrada .card {
+	opacity: 0;
+	transform: perspective(1000px) translateY(60px) rotateX(15deg) scale(0.94);
+	transition: opacity 1s cubic-bezier(0.215, 0.61, 0.355, 1), transform 1s cubic-bezier(0.215, 0.61, 0.355, 1);
+}
+
+.js .cards.anima-entrada .card.entrou {
+	opacity: 1;
+	transform: none;
+}
+
+/* Celular: "onda" vinda de baixo ligada à rolagem */
+@keyframes onda-de-baixo {
+	from {
+		/* scaleY compensa a altura que a inclinação "come" */
+		transform: perspective(800px) rotateX(24deg) scale(1.06, 1.2);
+	}
+
+	to {
+		transform: perspective(800px) rotateX(0deg) scale(1, 1);
+	}
+}
+
+@media (max-width: 768px) and (prefers-reduced-motion: no-preference) {
+	@supports (animation-timeline: view()) {
+		.card {
+			transform-origin: 50% 100%;
+			animation: onda-de-baixo linear both;
+			animation-timeline: view();
+			animation-range: entry 0% cover 32%;
+		}
+	}
+}
+
+/* ---------- Partículas douradas ---------- */
+.fadas {
+	position: fixed;
+	inset: 0;
+	pointer-events: none;
+	overflow: hidden;
+}
+
+.fada {
+	position: absolute;
+	left: 50%;
+	top: 50%;
+	width: 0.4vw;
+	height: 0.4vw;
+	margin: -0.2vw 0 0 9.8vw;
+}
+
+.fada::before,
+.fada::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	border-radius: 50%;
+	transform-origin: -10vw;
+	filter: blur(2px);
+	animation: giro var(--giro) infinite alternate;
+}
+
+.fada::after {
+	background: #eacb9c;
+	opacity: 0;
+	animation: giro var(--giro) infinite alternate, pisca var(--pisca) var(--atraso) infinite;
+}
+
+@keyframes giro {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+@keyframes pisca {
+	0%,
+	30%,
+	100% {
+		opacity: 0;
+		box-shadow: 0 0 0 0 #eacb9c;
+	}
+
+	5% {
+		opacity: 1;
+		box-shadow: 0 0 2vw 0.4vw #eacb9c;
+	}
+}
+
+/* ---------- Tela de carregamento ---------- */
+.preloader {
+	position: fixed;
+	top: -20vh;
+	left: 0;
+	z-index: 100;
+	display: flex;
+	width: 100vw;
+	height: 140vh;
+	height: 140dvh;
+}
+
+.preloader-faixa {
+	position: relative;
+	flex: 1;
+	overflow: hidden;
+	background: #130608;
+	transition: transform 0.85s cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+.preloader-texto {
+	position: absolute;
+	top: 50%;
+	width: 100vw;
+	transform: translateY(-50%);
+	text-align: center;
+	font-family: var(--serif);
+	font-size: clamp(1rem, 3.2vw, 1.35rem);
+	font-weight: 400;
+	font-style: normal;
+	letter-spacing: 0.35em;
+	line-height: 1;
+	text-transform: uppercase;
+	user-select: none;
+}
+
+.preloader-texto span {
+	display: inline-block;
+	opacity: 0;
+	transition: opacity 0.35s ease;
+}
+
+.preloader-texto span.visivel {
+	opacity: 1;
+}
+
+.preloader-texto .espaco {
+	width: 0.4em;
+}
+
+/* saída: faixas sobem, das pontas para o centro */
+.preloader.saindo .preloader-faixa {
+	transform: translateY(-140%);
+}
+
+.preloader.saindo .preloader-faixa:nth-child(1),
+.preloader.saindo .preloader-faixa:nth-child(10) { transition-delay: 0.05s; }
+.preloader.saindo .preloader-faixa:nth-child(2),
+.preloader.saindo .preloader-faixa:nth-child(9) { transition-delay: 0.12s; }
+.preloader.saindo .preloader-faixa:nth-child(3),
+.preloader.saindo .preloader-faixa:nth-child(8) { transition-delay: 0.19s; }
+.preloader.saindo .preloader-faixa:nth-child(4),
+.preloader.saindo .preloader-faixa:nth-child(7) { transition-delay: 0.26s; }
+.preloader.saindo .preloader-faixa:nth-child(5),
+.preloader.saindo .preloader-faixa:nth-child(6) { transition-delay: 0.33s; }
+
+/* ---------- Pop-up "Quem sou" ---------- */
+html:has(dialog[open]) {
+	overflow: hidden;
+}
+
+.quem-sou {
+	width: 94vw;
+	max-width: 960px;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	color: #fff;
+	overflow: visible;
+}
+
+.quem-sou::backdrop {
+	background: rgba(10, 3, 4, 0.92);
+	backdrop-filter: blur(12px);
+	-webkit-backdrop-filter: blur(12px);
+}
+
+.qs-caixa {
+	position: relative;
+	display: grid;
+	grid-template-columns: 42% 1fr;
+	overflow: hidden;
+	border: 1px solid rgba(197, 155, 99, 0.25);
+	border-radius: 16px;
+	background: linear-gradient(145deg, #1a080c 0%, #120509 50%, #0e0407 100%);
+	box-shadow: 0 0 0 1px rgba(197, 155, 99, 0.08), 0 25px 60px rgba(0, 0, 0, 0.7), 0 0 120px rgba(190, 93, 53, 0.06);
+	animation: qs-entra 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes qs-entra {
+	from {
+		opacity: 0;
+		transform: scale(0.96) translateY(12px);
+	}
+}
+
+.quem-sou.fechando .qs-caixa {
+	animation: qs-sai 0.4s 0.3s ease forwards;
+}
+
+.quem-sou.fechando::backdrop {
+	opacity: 0;
+	transition: opacity 0.4s 0.3s ease;
+}
+
+@keyframes qs-sai {
+	to {
+		opacity: 0;
+		transform: scale(0.96) translateY(12px);
+	}
+}
+
+/* fatias que se abrem ao mostrar o pop-up */
+.qs-fatias {
+	position: absolute;
+	inset: 0;
+	z-index: 50;
+	display: flex;
+	overflow: hidden;
+	border-radius: 16px;
+	pointer-events: none;
+}
+
+.qs-fatias i {
+	flex: 1;
+	background: #130608;
+	border-right: 1px solid rgba(197, 155, 99, 0.25);
+	transition: transform 0.5s cubic-bezier(0.77, 0, 0.175, 1);
+	transition-delay: calc((5 - var(--i)) * 0.05s);
+}
+
+.qs-fatias i:last-child {
+	border-right: 0;
+}
+
+.quem-sou.aberto .qs-fatias i {
+	transform: translateY(-101%);
+	transition-delay: calc(var(--i) * 0.05s);
+}
+
+.quem-sou.aberto .qs-fatias i:nth-child(even) {
+	transform: translateY(101%);
+}
+
+.qs-fechar {
+	position: absolute;
+	top: 16px;
+	right: 16px;
+	z-index: 10;
+	display: grid;
+	place-items: center;
+	width: 36px;
+	height: 36px;
+	padding: 0;
+	border: 1px solid rgba(255, 255, 255, 0.1);
+	border-radius: 50%;
+	background: rgba(0, 0, 0, 0.35);
+	backdrop-filter: blur(8px);
+	-webkit-backdrop-filter: blur(8px);
+	color: rgba(255, 255, 255, 0.7);
+	cursor: pointer;
+	transition: all 0.3s ease;
+}
+
+.qs-fechar:hover {
+	background: rgba(190, 93, 53, 0.5);
+	border-color: rgba(190, 93, 53, 0.6);
+	color: #fff;
+	transform: rotate(90deg);
+}
+
+.qs-galeria {
+	position: relative;
+	min-height: 480px;
+	overflow: hidden;
+}
+
+.qs-galeria img {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	opacity: 0;
+	transition: opacity 0.8s ease;
+}
+
+.qs-galeria img.ativa {
+	opacity: 1;
+}
+
+.qs-pontos {
+	position: absolute;
+	bottom: 16px;
+	left: 50%;
+	z-index: 5;
+	display: flex;
+	gap: 8px;
+	transform: translateX(-50%);
+}
+
+.qs-pontos button {
+	width: 8px;
+	height: 8px;
+	padding: 0;
+	border: 1px solid rgba(255, 255, 255, 0.2);
+	border-radius: 50%;
+	background: rgba(255, 255, 255, 0.3);
+	cursor: pointer;
+	transition: all 0.3s ease;
+}
+
+.qs-pontos button.ativa {
+	background: var(--dourado);
+	border-color: var(--dourado);
+	transform: scale(1.3);
+}
+
+.qs-texto {
+	max-height: 80vh;
+	padding: 45px 40px 40px 35px;
+	overflow-y: auto;
+	scrollbar-width: thin;
+	scrollbar-color: rgba(197, 155, 99, 0.3) transparent;
+}
+
+.qs-ornamento {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	margin-bottom: 20px;
+	color: var(--dourado);
+	font-size: 10px;
+}
+
+.qs-ornamento::before,
+.qs-ornamento::after {
+	content: "";
+	flex: 1;
+	height: 1px;
+	background: linear-gradient(90deg, transparent, rgba(197, 155, 99, 0.4), transparent);
+}
+
+.qs-ornamento.so-linha {
+	margin-bottom: 28px;
+}
+
+.qs-ornamento.so-linha::after {
+	display: none;
+}
+
+.qs-texto h3 {
+	margin-bottom: 8px;
+	text-align: center;
+	font-family: var(--serif);
+	font-size: 2.4rem;
+	font-weight: 400;
+	font-style: italic;
+	letter-spacing: 0.08em;
+	line-height: 1.2;
+}
+
+.qs-cargo {
+	margin-bottom: 16px;
+	text-align: center;
+	color: var(--dourado);
+	font-size: 0.65rem;
+	letter-spacing: 0.2em;
+	text-transform: uppercase;
+}
+
+.qs-bio p {
+	margin-bottom: 14px;
+	color: rgba(255, 255, 255, 0.72);
+	font-size: 0.82rem;
+	line-height: 1.7;
+}
+
+.qs-bio p:last-child {
+	margin-bottom: 0;
+}
+
+.qs-bio strong {
+	color: var(--dourado);
+	font-weight: 600;
+}
+
+.qs-cta {
+	margin-top: 32px;
+	text-align: center;
+}
+
+.qs-contato {
+	display: inline-block;
+	padding: 11px 22px;
+	border-radius: 999px;
+	background: #be5d35;
+	color: #fff;
+	font-size: 14px;
+	font-weight: 500;
+	letter-spacing: 0.05em;
+	text-decoration: none;
+	transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.qs-contato:hover,
+.qs-contato:focus-visible {
+	background: #f59c78;
+	transform: translateY(-2px);
+}
+
+@media (max-width: 768px) {
+	.quem-sou {
+		width: 96vw;
+		max-width: 96vw;
+	}
+
+	.qs-caixa {
+		grid-template-columns: 1fr;
+		overflow: visible;
+	}
+
+	.qs-galeria {
+		min-height: 250px;
+		max-height: 290px;
+		border-radius: 16px 16px 0 0;
+	}
+
+	.qs-texto {
+		max-height: 50vh;
+		padding: 24px 20px 45px;
+	}
+
+	.qs-bio {
+		-webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 100px * var(--fade, 1)), transparent);
+		mask-image: linear-gradient(to bottom, #000 calc(100% - 100px * var(--fade, 1)), transparent);
+	}
+
+	.qs-texto h3 {
+		font-size: 1.8rem;
+	}
+
+	.qs-bio p {
+		font-size: 0.78rem;
+	}
+
+	.qs-cta {
+		position: absolute;
+		bottom: -20px;
+		left: 50%;
+		z-index: 100;
+		margin: 0;
+		transform: translateX(-50%);
+		white-space: nowrap;
+	}
+
+	.qs-contato {
+		box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6), 0 0 18px rgba(190, 93, 53, 0.4);
+	}
+}
+
+/* ---------- Menos movimento ---------- */
+@media (prefers-reduced-motion: reduce) {
+	.card,
+	.btn,
+	.fada::before,
+	.fada::after {
+		animation: none !important;
+		transition: none !important;
+	}
+
+	.js .cards.anima-entrada .card {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+/* Cards mais abaixo só baixam a foto quando chegam perto da tela (o JS marca .carregada) */
+.js .cards .card:nth-child(n+5):not(.carregada) {
+	background-image: none;
+}
