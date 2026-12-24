@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="250" viewBox="0 0 200 250" preserveAspectRatio="none">
+<defs><linearGradient id="o" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="200" y2="250"><stop stop-color="#e9cb90"/><stop offset=".18" stop-color="#a87a3c"/><stop offset=".36" stop-color="#dcb676"/><stop offset=".62" stop-color="#b08243"/><stop offset=".82" stop-color="#ecd09a"/><stop offset="1" stop-color="#a87a3c"/></linearGradient></defs>
+<!-- rebaixo: a foto fica um pouco abaixo do papel, como na moldura.svg -->
+<g fill="none" stroke="#1c0409"><ellipse cx="100" cy="125" rx="80" ry="105" stroke-opacity=".1" stroke-width="9"/><ellipse cx="100" cy="125" rx="80" ry="105" stroke-opacity=".2" stroke-width="4"/></g>
+<path fill="#fbf6ec" fill-rule="evenodd" d="M0 125A100 125 0 0 1 200 125A100 125 0 0 1 0 125ZM20 125A80 105 0 0 0 180 125A80 105 0 0 0 20 125Z"/>
+<g fill="none" stroke="url(#o)"><ellipse cx="100" cy="125" rx="92" ry="117" stroke-width="1.3"/><ellipse cx="100" cy="125" rx="84" ry="109" stroke-width=".9"/></g>
+</svg>

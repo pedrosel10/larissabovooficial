@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300" viewBox="0 0 300 300">
+<defs><linearGradient id="o" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="300" y2="300"><stop stop-color="#e9cb90"/><stop offset=".18" stop-color="#a87a3c"/><stop offset=".36" stop-color="#dcb676"/><stop offset=".62" stop-color="#b08243"/><stop offset=".82" stop-color="#ecd09a"/><stop offset="1" stop-color="#a87a3c"/></linearGradient></defs>
+<path fill="#fbf6ec" d="M36 0H264V6A30 30 0 0 0 294 36H300V264H294A30 30 0 0 0 264 294V300H36V294A30 30 0 0 0 6 264H0V36H6A30 30 0 0 0 36 6Z"/>
+<g fill="none" stroke="url(#o)"><path stroke-width="1.8" d="M56 20H244V26A30 30 0 0 0 274 56H280V244H274A30 30 0 0 0 244 274V280H56V274A30 30 0 0 0 26 244H20V56H26A30 30 0 0 0 56 26Z"/><path stroke-width="1.2" d="M74 38H226V44A30 30 0 0 0 256 74H262V226H256A30 30 0 0 0 226 256V262H74V256A30 30 0 0 0 44 226H38V74H44A30 30 0 0 0 74 44Z"/></g>
+<g fill="#c79a5b"><path transform="translate(37 37)" d="M0-7Q1-1 7 0 1 1 0 7-1 1-7 0-1-1 0-7Z"/><path transform="translate(37 263)" d="M0-7Q1-1 7 0 1 1 0 7-1 1-7 0-1-1 0-7Z"/><path transform="translate(263 37)" d="M0-7Q1-1 7 0 1 1 0 7-1 1-7 0-1-1 0-7Z"/><path transform="translate(263 263)" d="M0-7Q1-1 7 0 1 1 0 7-1 1-7 0-1-1 0-7Z"/></g>
+</svg>

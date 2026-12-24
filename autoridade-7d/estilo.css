@@ -1,0 +1,1829 @@
+/* =========================================================
+   Autoridade 7D · página de vendas
+   ========================================================= */
+
+@font-face {
+	font-family: "Editorial New";
+	font-weight: 400;
+	font-display: block;
+	src: url("/assets/fonts/PPEditorialNew-Regular.woff2") format("woff2");
+}
+
+@font-face {
+	font-family: "Editorial New";
+	font-style: italic;
+	font-weight: 400;
+	font-display: block;
+	src: url("/assets/fonts/PPEditorialNew-Italic.woff2") format("woff2");
+}
+
+@font-face {
+	font-family: "HK Grotesk";
+	font-weight: 400;
+	font-display: block;
+	src: url("/assets/fonts/HKGrotesk-Regular.woff2") format("woff2");
+}
+
+/* só do botão */
+@font-face {
+	font-family: "HK Grotesk";
+	font-weight: 600;
+	font-display: block;
+	src: url("/assets/fonts/HKGrotesk-SemiBold.woff2") format("woff2");
+}
+
+:root {
+	/* marsala e areia são as cores da página; dourado só em detalhe; verde só no botão */
+	--marsala: #540f1c;
+	--areia: #efe6d8;
+	--tinta: #34101a;
+	--dourado: #c79a5b;
+	--verde: #08846d;
+	--papel: #fbf6ec;
+
+	--serif: "Editorial New", "Times New Roman", serif;
+	--sans: "HK Grotesk", "Helvetica Neue", sans-serif;
+
+	/* texto */
+	--t-titulo: clamp(2.375rem, min(1.1rem + 3.4vw, 8svh), 4.5rem);
+	--t-titulo-2: clamp(2.125rem, 1.15rem + 2.9vw, 3.75rem);
+	--t-apoio: clamp(1.0625rem, 1.02rem + .15vw, 1.1875rem);
+	--t-item: clamp(.9375rem, .92rem + .06vw, 1rem);
+
+	/* espaço, em passos de 8px: junto, relacionado, grupo, bloco, dobra */
+	--e1: .5rem;
+	--e2: 1.5rem;
+	--e3: 2rem;
+	--e4: clamp(2.5rem, 5svh, 3rem);
+	--e5: clamp(3rem, 7svh, 4.5rem);
+	--e6: clamp(5rem, 8vw, 8rem);
+
+	--margem: clamp(1.25rem, 5.5vw, 6.5rem);
+
+	/* faixas entre as dobras */
+	--inclina: atan2(calc(var(--faixa) * .9), 100vw);
+	--queda: calc(100vw * tan(var(--inclina)));
+	--faixa: 2.75rem;
+	/* quanto a dobra avança para as faixas e a sombra caberem inteiras dentro dela */
+	--sobra: calc(var(--faixa) + 1.5rem);
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html {
+	/* a página começa e termina em marsala: é o que aparece ao puxar além das pontas */
+	background: #1d050c;
+	-webkit-text-size-adjust: 100%;
+}
+
+body {
+	margin: 0;
+	color: var(--tinta);
+	font: 400 var(--t-apoio)/1.5 var(--sans);
+	-webkit-font-smoothing: antialiased;
+}
+
+img {
+	display: block;
+	max-width: 100%;
+	height: auto;
+}
+
+h1,
+h2,
+h3,
+p {
+	margin: 0;
+}
+
+/* o corte lateral fica na página, não em cada dobra: no Safari ele cortava também a faixa embaixo */
+main {
+	overflow-x: clip;
+}
+
+/* a capa entra de uma vez, com fontes, fundo e ícones prontos (movimento.js);
+   se algo falhar, aparece sozinha em 5 s */
+main {
+	transition: opacity .4s;
+}
+
+.js:not(.pronta) main {
+	opacity: 0;
+	animation: abre .4s 5s forwards;
+}
+
+@keyframes abre {
+	to { opacity: 1; }
+}
+
+/* ---------- Dobras ----------
+   uma coluna só, no centro; marsala e areia se alternam.
+   cada dobra fica por cima da seguinte e é cortada embaixo no ângulo da faixa dourada */
+.dobra {
+	position: relative;
+	z-index: calc(20 - var(--ordem));
+	isolation: isolate;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	margin-top: calc(var(--queda) * -1);
+	padding: calc(var(--e6) + var(--queda) + var(--faixa) / 2) var(--margem) calc(var(--e6) + var(--queda) + var(--faixa) / 2);
+	text-align: center;
+}
+
+.dobra:not(:last-child) {
+	border-bottom: var(--sobra) solid transparent;
+	margin-bottom: calc(var(--sobra) * -1);
+}
+
+.dobra::before {
+	content: "";
+	position: absolute;
+	z-index: -1;
+	inset: 0;
+}
+
+.dobra:not(:last-child)::before {
+	clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--queda)), 0 100%);
+}
+
+/* os dois fundos são o mesmo vidro canelado */
+.marsala {
+	--sombra: drop-shadow(0 .125rem .25rem rgb(20 2 8 / .3)) drop-shadow(0 1rem 1.5rem rgb(20 2 8 / .5));
+	color: var(--areia);
+}
+
+/* castanha: sobre a areia, a sombra vinho fica cinza */
+.areia {
+	--sombra: drop-shadow(0 .125rem .2rem rgb(66 28 12 / .24)) drop-shadow(0 .75rem 1.125rem rgb(66 28 12 / .26));
+}
+
+.marsala::before {
+	background: #1d050c url("/autoridade-7d/img/vidro.webp?v=3") center / 100% 100%;
+}
+
+.areia::before {
+	background: var(--areia) url("/autoridade-7d/img/areia.webp?v=1") center / 100% 100%;
+}
+
+h1,
+h2 {
+	font: 400 var(--t-titulo)/1.06 var(--serif);
+	letter-spacing: -.02em;
+	text-wrap: balance;
+}
+
+h2 {
+	max-width: 15em;
+	font-size: var(--t-titulo-2);
+}
+
+.areia h2 em {
+	color: var(--marsala);
+}
+
+/* a luz bate de cima; a sobra evita cortar o itálico e as pernas das letras */
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+	.marsala :is(h1, h2) {
+		margin-inline: -.12em;
+		margin-bottom: -.2em;
+		padding: 0 .12em .2em;
+		background: linear-gradient(#fffaf0 20%, #ecdcc2 92%);
+		-webkit-background-clip: text;
+		background-clip: text;
+		color: transparent;
+	}
+}
+
+.apoio {
+	max-width: 34em;
+	margin-top: var(--e2);
+	color: rgb(52 16 26 / .88);
+	letter-spacing: -.01em;
+	text-wrap: balance;
+}
+
+.marsala .apoio {
+	color: rgb(239 230 216 / .94);
+}
+
+/* ---------- 1. Primeira dobra ---------- */
+.capa {
+	margin-top: 0;
+	padding-top: var(--e3);
+	padding-bottom: calc(var(--e6) + var(--queda) + var(--faixa));
+}
+
+.topo a {
+	display: block;
+}
+
+.topo img {
+	width: 9.5rem;
+}
+
+.capa h1 {
+	max-width: 14.2em;
+	margin-top: var(--e4);
+}
+
+/* esmeralda com luz própria: ação e preço na mesma fonte, separados por um fio */
+.botao {
+	position: relative;
+	overflow: hidden;
+	display: inline-flex;
+	align-items: baseline;
+	margin-top: var(--e3);
+	padding: 1.2em 2.1em 1.1em;
+	border-radius: 99px;
+	/* de cima para baixo: luz que acende embaixo, reflexo no topo, esmeralda */
+	background:
+		radial-gradient(58% 80% at 50% 122%, #8dffe2, rgb(52 226 182 / .6) 42%, transparent 80%),
+		linear-gradient(rgb(52 224 182 / .22), transparent 38%),
+		radial-gradient(75% 160% at 50% 45%, var(--verde), #066e5c 58%, #04473b);
+	box-shadow:
+		inset 0 1px rgb(214 255 243 / .55),
+		inset 0 -1px rgb(176 255 234 / .75),
+		0 .6rem 1rem -.5rem rgb(124 255 222 / .7),
+		0 1.5rem 2.25rem -1rem rgb(48 232 188 / .75);
+	color: #fff;
+	font: 600 clamp(.9375rem, .91rem + .13vw, 1.0625rem)/1.5 var(--sans);
+	letter-spacing: .12em;
+	text-transform: uppercase;
+	white-space: nowrap;
+	text-decoration: none;
+	transition: box-shadow .3s;
+}
+
+.botao span {
+	margin: 0 -.12em 0 1.08em;
+	padding-left: 1.2em;
+	border-left: 1px solid rgb(255 255 255 / .45);
+}
+
+/* brilho que atravessa de tempos em tempos */
+.botao::after {
+	content: "";
+	position: absolute;
+	inset: -20% auto -20% 0;
+	width: 3.2em;
+	background: linear-gradient(90deg, transparent, rgb(210 255 243 / .3), transparent);
+	transform: translateX(-160%) skewX(-20deg);
+	animation: brilho 5.5s 1.6s infinite;
+}
+
+@keyframes brilho {
+	0% { transform: translateX(-160%) skewX(-20deg); }
+	22%, 100% { transform: translateX(620%) skewX(-20deg); }
+}
+
+.botao:hover {
+	box-shadow:
+		inset 0 1px rgb(214 255 243 / .7),
+		inset 0 -1px rgb(204 255 241 / .95),
+		0 .75rem 1.25rem -.45rem rgb(140 255 226 / .85),
+		0 1.9rem 2.75rem -.9rem rgb(60 240 196 / .9);
+}
+
+.botao:focus-visible,
+.topo a:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 4px;
+}
+
+.inclui {
+	display: grid;
+	grid-template-columns: repeat(3, 11.5rem);
+	margin: var(--e4) 0 0;
+	padding: 0;
+	list-style: none;
+	font-size: var(--t-item);
+	line-height: 1.35;
+}
+
+/* fio que some nas pontas, como o do botão */
+.inclui li + li {
+	background: linear-gradient(transparent, rgb(214 172 104 / .5) 35% 65%, transparent) 0 50% / 1px 78% no-repeat;
+}
+
+.inclui img {
+	width: 4.5rem;
+	margin: 0 auto var(--e1);
+}
+
+.inclui strong {
+	display: block;
+	font: 400 1.5em/1.15 var(--serif);
+	letter-spacing: -.01em;
+}
+
+/* ---------- Fotos ----------
+   --p vem do movimento.js e acompanha a rolagem, de 0 a 1 */
+.fotos {
+	--p: .5;
+	--foto: clamp(16rem, 32vw, 28rem);
+	position: relative;
+	width: var(--foto);
+	margin-top: var(--e5);
+}
+
+/* papel com cantos entalhados e fio dourado (img/moldura.svg); --canto é o tamanho do canto */
+.moldura {
+	--giro: 0deg;
+	--x: 0px;
+	--y: 0px;
+	--g: 0deg;
+	--canto: calc(var(--foto) * .13);
+	position: relative;
+	margin: 0;
+	padding: calc(var(--canto) * .41);
+	rotate: var(--giro);
+	transform: translate(calc((var(--p) - .5) * var(--x)), calc((var(--p) - .5) * var(--y))) rotate(calc((var(--p) - .5) * var(--g)));
+}
+
+/* o papel vai duas vezes: atrás faz a sombra (que assim não é refeita a cada quadro do efeito), na frente emoldura */
+.moldura::before,
+.moldura::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	border: var(--canto) solid transparent;
+	border-image: url("/autoridade-7d/img/moldura.svg?v=3") 100 / 1 stretch;
+}
+
+.moldura::before {
+	z-index: -1;
+	background: #2a0a12 padding-box;
+	filter: var(--sombra);
+}
+
+/* camada própria e sempre por cima da foto e do vidro: sem isso, no Safari a ordem trocava
+   durante a rolagem e os cantos da foto piscavam para fora do entalhe */
+.moldura::after {
+	z-index: 1;
+	pointer-events: none;
+	transform: translateZ(0);
+}
+
+.moldura.perto {
+	will-change: transform;
+}
+
+.moldura img {
+	width: 100%;
+}
+
+.moldura-capa {
+	--giro: -1.6deg;
+	--x: 0px;
+	--y: -1.5rem;
+	--g: 2.5deg;
+	z-index: 1;
+}
+
+/* um pouco atrás da principal, que cobre só a beirada delas */
+.moldura-esq,
+.moldura-dir {
+	--canto: calc(var(--foto) * .115);
+	position: absolute;
+	width: calc(var(--foto) * .86);
+}
+
+.moldura-esq {
+	--giro: -7deg;
+	--x: calc(var(--foto) * -.12);
+	--y: 2.5rem;
+	--g: -4deg;
+	right: 82%;
+	top: 11%;
+}
+
+.moldura-dir {
+	--giro: 7deg;
+	--x: calc(var(--foto) * .12);
+	--y: -2.5rem;
+	--g: 4deg;
+	left: 82%;
+	top: 7%;
+}
+
+.selo {
+	position: absolute;
+	z-index: 2;
+	bottom: calc(var(--canto) * -.4);
+	left: 50%;
+	translate: -50%;
+	display: grid;
+	place-items: center;
+	width: 2em;
+	height: 1.32em;
+	padding-top: .2em;
+	border: 1px solid var(--dourado);
+	border-radius: 50%;
+	outline: .13em solid var(--papel);
+	background: var(--papel);
+	color: var(--marsala);
+	font: italic 400 calc(var(--foto) * .078)/1 var(--serif);
+}
+
+/* revelação (revela.js): até o vidro ficar pronto, a moldura mostra um vidro liso;
+   se o efeito não vier em 4 s, a foto aparece sozinha */
+.vidro {
+	position: absolute;
+	inset: calc(var(--canto) * .41);
+	width: calc(100% - var(--canto) * .82);
+	height: calc(100% - var(--canto) * .82);
+	will-change: opacity;
+	transition: opacity .35s;
+}
+
+.vidro.some {
+	opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.js .moldura {
+		background: repeating-linear-gradient(90deg, #1d060c, #4a1520 1.1rem, #1d060c 1.2rem) content-box;
+	}
+
+	.js .moldura:not(.nitida) img {
+		animation: foto-aparece .5s 4s backwards;
+	}
+
+	/* as fotos lá de baixo só começam a contar quando a pessoa chega perto */
+	.js.anda .moldura:not(.perto) img {
+		animation-play-state: paused;
+	}
+}
+
+@keyframes foto-aparece {
+	from { opacity: 0; }
+}
+
+/* chegada: saem de trás da principal e abrem em leque, sem esmaecer: moldura sempre à vista */
+.js .moldura {
+	animation: chega 1.1s cubic-bezier(.2, .8, .2, 1) backwards paused;
+}
+
+.js .moldura.vista {
+	animation-play-state: running;
+}
+
+.js .moldura-esq,
+.js .moldura-dir {
+	animation-delay: .18s;
+}
+
+.moldura-esq { --de: 45%; }
+.moldura-dir { --de: -45%; }
+
+@keyframes chega {
+	from {
+		translate: var(--de, 0) 4rem;
+		rotate: 0deg;
+	}
+}
+
+/* ---------- Faixas entre dobras ----------
+   paradas; as duas giram em torno do mesmo ponto, no centro da tela */
+.faixas {
+	position: absolute;
+	bottom: calc(var(--queda) / 2);
+	left: 50%;
+}
+
+.faixa {
+	position: absolute;
+	top: calc(var(--faixa) / -2);
+	left: -56vw;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 112vw;
+	height: var(--faixa);
+	overflow: hidden;
+}
+
+.faixa-escura {
+	rotate: var(--inclina);
+	background: linear-gradient(100deg, #2a060e, #6f1626 20%, #1d040a 46%, #7c1a2b 74%, #22050c);
+	box-shadow: inset 0 1px rgb(214 172 104 / .7), inset 0 -1px rgb(214 172 104 / .7), 0 .4rem 1rem rgb(20 2 8 / .3);
+}
+
+.faixa-dourada {
+	rotate: calc(var(--inclina) * -1);
+	/* filete duplo, como o da moldura */
+	background:
+		linear-gradient(transparent 3px, rgb(112 72 24 / .45) 4.5px, transparent 6px calc(100% - 6px), rgb(112 72 24 / .45) calc(100% - 4.5px), transparent calc(100% - 3px)),
+		linear-gradient(100deg, #a87b3c, #ecd09a 22%, #bd8d49 45%, #f3dfb2 68%, #b07f3d 88%, #dcb878);
+	box-shadow: inset 0 1px rgb(255 250 232 / .7), 0 .4rem 1rem rgb(20 2 8 / .35);
+	/* tom sobre tom: textura, não chamada */
+	color: rgb(112 70 20 / .55);
+	font: 600 .75rem/1 var(--sans);
+	letter-spacing: .16em;
+	text-transform: uppercase;
+	white-space: nowrap;
+}
+
+/* as maiúsculas desta fonte ficam acima do meio da linha */
+.faixa-dourada span {
+	translate: 0 .08em;
+}
+
+/* ---------- Notebook de tela baixa ---------- */
+@media (min-width: 761px) and (max-height: 780px) {
+	:root {
+		--e2: 1.125rem;
+		--e3: 1.5rem;
+		--e4: 1.75rem;
+		--e5: 2.25rem;
+	}
+
+	.inclui img {
+		width: 3.75rem;
+	}
+}
+
+/* ---------- Celular ---------- */
+@media (max-width: 760px) {
+	:root {
+		--margem: 1.25rem;
+		--e4: 2.25rem;
+		--e5: 2.75rem;
+		--faixa: 2.125rem;
+	}
+
+	.capa {
+		padding-top: 1.5rem;
+	}
+
+	.marsala::before {
+		background-image: url("/autoridade-7d/img/vidro-celular.webp?v=3");
+	}
+
+	.areia::before {
+		background-image: url("/autoridade-7d/img/areia-celular.webp?v=1");
+	}
+
+	.topo img {
+		width: 7.5rem;
+	}
+
+	.capa h1 em {
+		display: block;
+	}
+
+	.inclui {
+		grid-template-columns: repeat(3, 1fr);
+		width: 100%;
+	}
+
+	.inclui img {
+		width: 4rem;
+	}
+
+	.inclui strong {
+		font-size: 1.3em;
+	}
+
+	/* o par atrás, em cima; a principal entra na frente, sem cobrir os rostos */
+	.fotos {
+		--foto: 70vw;
+		display: flex;
+		justify-content: center;
+		width: 100vw;
+		margin-top: calc(var(--e5) + .75rem);
+		padding-top: 43vw;
+	}
+
+	.moldura-capa {
+		width: var(--foto);
+	}
+
+	.moldura-esq,
+	.moldura-dir {
+		--canto: calc(var(--foto) * .095);
+		width: 45vw;
+	}
+
+	.moldura-esq {
+		--giro: -6deg;
+		--x: 0px;
+		right: auto;
+		left: 5.5vw;
+		top: 2vw;
+	}
+
+	.moldura-dir {
+		--giro: 6deg;
+		--x: 0px;
+		right: 5.5vw;
+		left: auto;
+		top: 0;
+	}
+
+	.faixa {
+		font-size: .6875rem;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.js .moldura,
+	.botao::after {
+		animation: none;
+	}
+}
+
+
+/* ---------- 2. Ela se reconhece ----------
+   quatro cartões de visita deixados na mesa, cada um com o objeto da profissão pousado em cima */
+.reconhece .cartoes {
+	--p: .5;
+	--icone: 7.5rem;
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 27rem));
+	justify-content: center;
+	row-gap: 2.75rem;
+	width: calc(100% - 1rem);
+	margin: calc(var(--e4) + var(--icone) / 2 + var(--e1)) 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+/* --p (movimento.js) acompanha a rolagem: cada cartão escorrega e gira um pouco */
+.reconhece li {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	min-height: 16.5rem;
+	margin: 0 -.75rem;
+	padding: calc(var(--icone) / 2 + .25rem) 3.25rem 2.75rem;
+	translate: var(--lugar);
+	rotate: var(--giro);
+	transform: translate(calc((var(--p) - .5) * var(--x)), calc((var(--p) - .5) * var(--y))) rotate(calc((var(--p) - .5) * var(--g)));
+}
+
+/* o papel da moldura das fotos, sem a abertura */
+.reconhece li::before {
+	content: "";
+	position: absolute;
+	z-index: -1;
+	inset: 0;
+	border: 3.5rem solid transparent;
+	border-image: url("/autoridade-7d/img/papel.svg") 100 fill / 1 stretch;
+	filter: var(--sombra);
+}
+
+.reconhece li:nth-child(1) {
+	--lugar: 0 1rem;
+	--giro: -2.8deg;
+	--x: 1.5rem;
+	--y: -1rem;
+	--g: 2.5deg;
+}
+
+.reconhece li:nth-child(2) {
+	--lugar: .5rem -1rem;
+	--giro: 2.2deg;
+	--x: -1rem;
+	--y: 1.5rem;
+	--g: -2deg;
+}
+
+.reconhece li:nth-child(3) {
+	--lugar: -.75rem 1rem;
+	--giro: 1.6deg;
+	--x: 1.25rem;
+	--y: 1rem;
+	--g: -2.5deg;
+}
+
+.reconhece li:nth-child(4) {
+	--lugar: .25rem -.25rem;
+	--giro: -3.2deg;
+	--x: -1.5rem;
+	--y: -1.5rem;
+	--g: 2deg;
+}
+
+/* na beirada do papel, com a própria sombra */
+.reconhece li img {
+	position: absolute;
+	top: calc(var(--icone) / -2);
+	width: var(--icone);
+	filter: drop-shadow(.125rem .5rem .375rem rgb(66 28 12 / .38));
+}
+
+.reconhece h3 {
+	font: 400 2rem/1.1 var(--serif);
+	letter-spacing: -.015em;
+}
+
+.reconhece li p {
+	margin-top: var(--e1);
+	font-size: var(--t-item);
+	text-wrap: balance;
+}
+
+/* ponte para a próxima dobra */
+.reconhece .fecho {
+	margin-top: calc(var(--e5) + 2.75rem);
+	font: 400 clamp(1.875rem, 1.2rem + 2.1vw, 3rem)/1.12 var(--serif);
+	letter-spacing: -.02em;
+	text-wrap: balance;
+}
+
+.reconhece .fecho em {
+	display: block;
+	color: var(--marsala);
+}
+
+@media (min-width: 1000px) {
+	.reconhece li p {
+		font-size: 1.0625rem;
+	}
+}
+
+/* empilhados: um avança sobre o outro, ora para a esquerda, ora para a direita;
+   o objeto do próximo fica na emenda, por isso a sobra embaixo do texto */
+@media (max-width: 760px) {
+	.reconhece .cartoes {
+		--icone: 6.25rem;
+		grid-template-columns: minmax(0, 20rem);
+		row-gap: 0;
+	}
+
+	.reconhece li {
+		min-height: 0;
+		margin: 0;
+		padding: calc(var(--icone) / 2 + 1rem) 2.25rem calc(var(--icone) / 2 + 2rem);
+	}
+
+	.reconhece li + li {
+		margin-top: -1rem;
+	}
+
+	.reconhece li:nth-child(odd) {
+		--lugar: -.5rem 0;
+	}
+
+	.reconhece li:nth-child(even) {
+		--lugar: .5rem 0;
+	}
+
+	.reconhece li:last-child {
+		padding-bottom: 3.25rem;
+	}
+}
+
+@media (max-width: 22em) {
+	.reconhece li:nth-child(odd) {
+		--lugar: -.125rem 0;
+	}
+
+	.reconhece li:nth-child(even) {
+		--lugar: .125rem 0;
+	}
+}
+
+
+/* ---------- 3. Antes de conhecer seu trabalho ---------- */
+.antes .frase {
+	margin-top: var(--e4);
+	font: italic 400 clamp(1.5rem, 1.4rem + .4vw, 1.75rem)/1.2 var(--serif);
+	letter-spacing: -.01em;
+	text-wrap: balance;
+}
+
+.antes .retrato {
+	--p: .5;
+	--foto: clamp(18rem, min(36vw, 58svh), 32rem);
+	position: relative;
+	width: var(--foto);
+	margin-top: var(--e3);
+	/* a última plaquinha pende para fora da moldura */
+	margin-bottom: calc(var(--foto) * .17);
+}
+
+.antes .moldura-antes {
+	--giro: 1.5deg;
+	--y: -1.5rem;
+	--g: -2deg;
+}
+
+/* medalhões presos na borda da moldura, descendo em ziguezague; nenhum encosta no rosto nem na bolsa */
+.antes .lupas {
+	--lupa: calc(var(--foto) * .4);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.antes .lupas li {
+	position: absolute;
+	width: var(--lupa);
+	rotate: var(--giro);
+	transform: translateY(calc((var(--p) - .5) * var(--y)));
+}
+
+.antes .lupas li:nth-child(1) {
+	--giro: 4deg;
+	--y: -4rem;
+	left: 84%;
+	top: 6%;
+}
+
+.antes .lupas li:nth-child(2) {
+	--giro: -5deg;
+	--y: 3rem;
+	right: 84%;
+	top: 28%;
+}
+
+.antes .lupas li:nth-child(3) {
+	--giro: 3deg;
+	--y: -3rem;
+	left: 74%;
+	top: 72%;
+}
+
+.antes .lupas img {
+	width: 100%;
+	/* a foto termina embaixo do papel */
+	padding: 8%;
+	border-radius: 50%;
+	/* enquanto a foto não chega, vidro escuro */
+	background: #2a0a12 content-box;
+}
+
+.antes .lupas li::before,
+.antes .lupas li::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	border-radius: 50%;
+}
+
+.antes .lupas li::before {
+	z-index: -1;
+	box-shadow: 0 .125rem .25rem rgb(20 2 8 / .3), 0 1rem 1.5rem rgb(20 2 8 / .5);
+}
+
+.antes .lupas li::after {
+	background: url("/autoridade-7d/img/medalhao.svg") center / 100% 100%;
+}
+
+/* plaquinha de papel com os mesmos cantos entalhados da moldura */
+.antes .lupas span {
+	position: absolute;
+	z-index: 1;
+	bottom: 0;
+	left: 50%;
+	translate: -50% 45%;
+	padding: .1em .35em 0;
+	border: .45em solid transparent;
+	border-image: url("/autoridade-7d/img/plaquinha.svg") 16 fill / 1 stretch;
+	/* papel por baixo: sem ele, a emenda entre os pedaços da borda aparece quando a plaquinha gira */
+	background: linear-gradient(var(--papel), var(--papel)) center / calc(100% - .45em) calc(100% - .45em) no-repeat border-box;
+	color: var(--marsala);
+	font: italic 400 clamp(1.0625rem, .95rem + .5vw, 1.5rem)/1.1 var(--serif);
+	white-space: nowrap;
+}
+
+/* fio que some nas pontas, com a estrela da moldura no meio */
+.antes .fecho::before {
+	content: "✦";
+	display: block;
+	margin-bottom: var(--e3);
+	background: linear-gradient(90deg, transparent, rgb(214 172 104 / .5) 35% calc(50% - 1em), transparent calc(50% - 1em) calc(50% + 1em), rgb(214 172 104 / .5) calc(50% + 1em) 65%, transparent) center / 100% 1px no-repeat;
+	color: var(--dourado);
+	font-size: .875rem;
+}
+
+.antes .fecho {
+	margin-top: var(--e4);
+	font: 400 clamp(1.5rem, 1.3rem + .8vw, 2rem)/1.25 var(--serif);
+	letter-spacing: -.01em;
+	text-wrap: balance;
+}
+
+.antes .fecho em {
+	display: block;
+}
+
+.antes .botao {
+	margin-top: var(--e5);
+}
+
+@media (max-width: 760px) {
+	.antes .retrato {
+		--foto: 66vw;
+	}
+
+	/* mais para dentro, para as plaquinhas não encostarem na borda da tela */
+	.antes .lupas li:nth-child(1) {
+		left: 80%;
+	}
+
+	.antes .lupas li:nth-child(2) {
+		right: 80%;
+	}
+
+	.antes .lupas li:nth-child(3) {
+		left: 68%;
+	}
+}
+
+@media (max-width: 370px) {
+	.antes .lupas li:nth-child(2) {
+		right: 75%;
+	}
+}
+
+
+/* ---------- 4. Os sete dias ----------
+   cada dia é uma carta do mesmo papel das molduras; ao rolar, ela pousa sobre a anterior */
+.dias .baralho {
+	/* --alto: todas do mesmo tamanho, como num baralho; --passo: quanto cada carta desce em relação à de baixo */
+	--alto: 34rem;
+	--passo: .5rem;
+	display: flex;
+	flex-direction: column;
+	gap: var(--e2);
+	width: min(100%, 35rem);
+	margin: var(--e5) 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.dias .carta {
+	--canto: 4.25rem;
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	min-height: var(--alto);
+	padding: 4rem 3.5rem 2.5rem;
+	rotate: var(--giro);
+}
+
+/* tortas para um lado e para o outro; a última, quase reta, fecha o monte */
+.dias .carta:nth-child(1) { --giro: -2deg; }
+.dias .carta:nth-child(2) { --giro: 1.6deg; }
+.dias .carta:nth-child(3) { --giro: -1deg; }
+.dias .carta:nth-child(4) { --giro: 2.2deg; }
+.dias .carta:nth-child(5) { --giro: -1.6deg; }
+.dias .carta:nth-child(6) { --giro: 1.1deg; }
+.dias .carta:nth-child(7) { --giro: -.5deg; }
+
+.dias .carta::before {
+	content: "";
+	position: absolute;
+	z-index: -1;
+	inset: 0;
+	border: var(--canto) solid transparent;
+	border-image: url("/autoridade-7d/img/papel.svg") 100 fill / 1 stretch;
+	filter: var(--sombra);
+}
+
+.dias h3 {
+	max-width: 15em;
+	font: 400 clamp(1.625rem, 1.5rem + .5vw, 2rem)/1.12 var(--serif);
+	letter-spacing: -.015em;
+	text-wrap: balance;
+}
+
+.dias .dia {
+	display: block;
+	margin-bottom: var(--e1);
+	color: var(--marsala);
+	font-style: italic;
+}
+
+.dias .dia em {
+	font-size: 3.75em;
+	line-height: .8;
+	margin-left: .06em;
+	letter-spacing: -.04em;
+}
+
+/* o 4 e o 7 são vazados embaixo, do lado do "Dia" */
+.dias .carta:nth-child(4) .dia em { margin-left: 0; }
+.dias .carta:nth-child(7) .dia em { margin-left: .02em; }
+
+.dias .pilar {
+	margin-top: var(--e1);
+	color: rgb(52 16 26 / .75);
+	font-size: var(--t-item);
+	text-wrap: balance;
+}
+
+.dias .frase {
+	max-width: 25em;
+	/* a sobra das cartas curtas se divide: metade aqui, metade antes do ícone */
+	margin-top: auto;
+	padding-top: 1rem;
+	text-wrap: balance;
+}
+
+/* o que a pessoa leva do dia: o fio dourado separa e o ícone fica no meio dele, como a joia de um colar */
+.dias .premio {
+	--joia: 5.25rem;
+	width: 100%;
+	margin-top: auto;
+	padding-top: .75rem;
+	background: linear-gradient(90deg, transparent, var(--dourado) 24% 34%, transparent 41% 59%, var(--dourado) 66% 76%, transparent) 0 calc(var(--joia) / 2) / 100% 1px no-repeat content-box;
+}
+
+.dias .premio img {
+	width: var(--joia);
+	margin: 0 auto var(--e1);
+}
+
+.dias .premio p {
+	font-size: var(--t-item);
+}
+
+.dias .premio strong {
+	display: block;
+	margin-top: .125rem;
+	color: var(--marsala);
+	font: italic 400 1.5rem/1.2 var(--serif);
+	letter-spacing: -.01em;
+	text-wrap: balance;
+}
+
+/* o baralho só se forma se a carta inteira couber na tela; senão, os dias ficam em sequência */
+@media (min-height: 38em) and (min-width: 22em) and (prefers-reduced-motion: no-preference) {
+	/* tempo de ler o que a pessoa leva do dia antes de a próxima carta cobrir */
+	.dias .baralho {
+		gap: 12svh;
+	}
+
+	.dias .carta {
+		position: sticky;
+		top: calc(max(.75rem, (100svh - var(--alto) - var(--passo) * 6) / 2) + var(--n) * var(--passo));
+		/* o monte sobe inteiro quando a última carta pousa */
+		margin-bottom: calc((6 - var(--n)) * var(--passo));
+	}
+
+	/* chega mais torta e se ajeita ao pousar (onde o navegador já sabe ligar animação à rolagem) */
+	@supports (animation-timeline: view()) {
+		.dias .carta {
+			animation: pousa linear backwards;
+			animation-timeline: view();
+			animation-range: entry;
+		}
+	}
+}
+
+@keyframes pousa {
+	from { rotate: calc(var(--giro) * 2.2); }
+}
+
+@media (max-width: 760px) {
+	.dias .baralho {
+		--passo: .375rem;
+	}
+
+	.dias h2 em {
+		display: block;
+	}
+
+	.dias .carta {
+		--canto: 3.5rem;
+		padding: 3.5rem 1.75rem 2rem;
+	}
+
+	/* o nome não encosta no filete */
+	.dias .premio strong {
+		padding-inline: .5rem;
+	}
+}
+
+/* celular estreito: o texto quebra em mais linhas, e todas as cartas crescem juntas */
+@media (max-width: 24em) {
+	.dias .baralho {
+		--alto: 36rem;
+	}
+}
+
+
+/* ---------- 5. A oferta ---------- */
+
+/* a natureza-morta já vem com a própria sombra */
+.oferta .vitrine {
+	width: min(100% + var(--margem), 66rem);
+	margin-top: var(--e3);
+}
+
+.oferta .vitrine img {
+	width: 100%;
+}
+
+.oferta ul {
+	display: grid;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	font-size: var(--t-item);
+	line-height: 1.45;
+}
+
+.oferta .principais {
+	grid-template-columns: repeat(3, minmax(0, 17rem));
+	margin-top: var(--e3);
+}
+
+.oferta .principais li {
+	padding-inline: var(--e2);
+	text-wrap: balance;
+}
+
+/* o mesmo fio da capa */
+.oferta .principais li + li {
+	background: linear-gradient(transparent, rgb(214 172 104 / .5) 35% 65%, transparent) 0 50% / 1px 100% no-repeat;
+}
+
+.oferta .principais strong {
+	display: block;
+	margin-bottom: var(--e1);
+	font: 400 1.625rem/1.15 var(--serif);
+	letter-spacing: -.01em;
+}
+
+.oferta :is(h3, h4) {
+	margin: 0;
+	font-family: var(--serif);
+	font-weight: 400;
+	letter-spacing: -.01em;
+	text-wrap: balance;
+}
+
+/* cartão de presente: o papel da moldura das fotos, fechado com laço e lacre */
+.oferta .presente {
+	position: relative;
+	width: min(100%, 40rem);
+	margin-top: calc(var(--e5) + 5rem);
+	padding: 7rem 4.5rem 4.25rem;
+	color: var(--tinta);
+	rotate: -1.2deg;
+}
+
+.oferta .presente::before {
+	content: "";
+	position: absolute;
+	z-index: -1;
+	inset: 0;
+	border: 4.25rem solid transparent;
+	border-image: url("/autoridade-7d/img/papel.svg") 100 fill / 1 stretch;
+	filter: var(--sombra);
+}
+
+.oferta .presente img {
+	position: absolute;
+	top: -5.25rem;
+	left: 50%;
+	width: 15rem;
+	max-width: none;
+	translate: -50%;
+}
+
+.oferta .presente h3 {
+	font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem);
+	line-height: 1.1;
+}
+
+.oferta .presente em {
+	color: var(--marsala);
+}
+
+.oferta .presente p {
+	max-width: 28em;
+	margin: 1rem auto 0;
+	text-wrap: balance;
+}
+
+.oferta .mais {
+	margin-top: calc(var(--e5) + 1rem);
+	font-size: 2rem;
+	line-height: 1.15;
+}
+
+.oferta .bonus {
+	grid-template-columns: repeat(4, minmax(0, 15rem));
+	gap: var(--e3);
+	margin-top: var(--e3);
+}
+
+.oferta .bonus img {
+	width: 7.5rem;
+	margin: 0 auto var(--e1);
+}
+
+.oferta h4 {
+	font-size: 1.375rem;
+	line-height: 1.18;
+}
+
+.oferta .bonus p {
+	margin-top: var(--e1);
+	color: rgb(239 230 216 / .94);
+	text-wrap: balance;
+}
+
+.oferta .botao {
+	margin-top: var(--e5);
+}
+
+.oferta .resumo {
+	margin-top: var(--e2);
+	font-size: var(--t-item);
+	text-wrap: balance;
+}
+
+@media (max-width: 1000px) {
+	.oferta .principais li {
+		padding-inline: var(--e1);
+	}
+
+	.oferta .bonus {
+		grid-template-columns: repeat(2, minmax(0, 17rem));
+	}
+}
+
+@media (max-width: 760px) {
+	/* de ponta a ponta: a bandeja é a vitrine da dobra */
+	.oferta .vitrine {
+		width: 100vw;
+	}
+
+	.oferta .principais {
+		grid-template-columns: 1fr;
+		gap: var(--e2);
+	}
+
+	.oferta .principais li + li {
+		padding-top: var(--e2);
+		background: linear-gradient(90deg, transparent, rgb(214 172 104 / .5) 35% 65%, transparent) 50% 0 / 11rem 1px no-repeat;
+	}
+
+	.oferta .presente {
+		margin-top: calc(var(--e5) + 4rem);
+		padding: 5.75rem 2.25rem 3.5rem;
+	}
+
+	.oferta .presente::before {
+		border-width: 3.25rem;
+	}
+
+	.oferta .presente img {
+		top: -4.5rem;
+		width: 13rem;
+	}
+
+	.oferta .bonus {
+		gap: var(--e3) 1rem;
+	}
+
+	.oferta .bonus img {
+		width: 6.75rem;
+	}
+
+	.oferta h4 {
+		font-size: 1.25rem;
+	}
+
+	/* no lugar do ponto, a linha quebra */
+	.oferta .resumo span {
+		display: block;
+		height: 0;
+		overflow: hidden;
+	}
+}
+
+@media (max-width: 22em) {
+	.oferta h4 {
+		font-size: 1.125rem;
+	}
+}
+
+
+/* ---------- 6. Para quem é ----------
+   um convite de desfile: folha vinho, carta de papel e a foto presa por cima */
+.para-quem ul {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.para-quem .convite {
+	--foto: clamp(19rem, 28vw, 26rem);
+	/* quanto da foto fica sobre a carta */
+	--sobre: calc(var(--foto) * .74);
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	width: min(100%, 45rem);
+}
+
+.para-quem .foto-convite {
+	--giro: -2.5deg;
+	--y: -1.25rem;
+	--g: 2deg;
+	z-index: 1;
+	width: var(--foto);
+}
+
+.para-quem .foto-convite::before {
+	filter: var(--sombra);
+}
+
+/* alfinete de alfaiate prendendo a foto no papel */
+.para-quem .alfinete {
+	position: absolute;
+	z-index: 2;
+	right: calc(var(--foto) * -.13);
+	bottom: calc(var(--foto) * -.07);
+	width: calc(var(--foto) * .34);
+	filter: drop-shadow(0 .2rem .15rem rgb(70 30 10 / .5));
+}
+
+.para-quem .carta {
+	--canto: clamp(3.25rem, 6vw, 5rem);
+	position: relative;
+	isolation: isolate;
+	width: 100%;
+	margin-top: calc(var(--sobre) * -1);
+	padding: calc(var(--sobre) + 4.5rem) calc(var(--canto) * 1.15) calc(var(--canto) + var(--e2));
+}
+
+/* mesmo papel entalhado das fotos, sem a janela */
+.para-quem .carta::before,
+.para-quem .carta::after {
+	content: "";
+	position: absolute;
+	z-index: -1;
+	inset: 0;
+	border: var(--canto) solid transparent;
+	border-image: url("/autoridade-7d/img/papel.svg") 100 fill / 1 stretch;
+	filter: drop-shadow(0 .125rem .25rem rgb(70 30 10 / .3));
+}
+
+/* a de trás faz a sombra das duas */
+.para-quem .carta::before {
+	filter: var(--sombra);
+	rotate: 2.2deg;
+	border-image-source: url("/autoridade-7d/img/carta-vinho.svg");
+}
+
+.para-quem .carta li {
+	max-width: 23em;
+	margin-inline: auto;
+	font: 400 clamp(1.375rem, 1.3rem + .35vw, 1.625rem)/1.28 var(--serif);
+	letter-spacing: -.01em;
+	text-wrap: balance;
+}
+
+.para-quem .carta em {
+	color: var(--marsala);
+}
+
+/* uma pérola em cada fio, e o fio some nas pontas */
+.para-quem .carta li::before {
+	content: "";
+	display: block;
+	height: 1.5rem;
+	margin-block: var(--e2);
+	background:
+		url("/autoridade-7d/img/icone-perola.webp?v=3") center / 1.5rem no-repeat,
+		linear-gradient(90deg, transparent, var(--dourado) 30% calc(50% - 1.25rem), transparent 0 calc(50% + 1.25rem), var(--dourado) 0 70%, transparent) center / min(100%, 22rem) 1px no-repeat;
+}
+
+/* nota de rodapé: menor, sem caixa */
+.para-quem .ressalva {
+	margin-top: calc(var(--e5) + var(--e3));
+}
+
+.para-quem h3 {
+	font: 400 1.5rem/1.2 var(--serif);
+	letter-spacing: -.01em;
+}
+
+.para-quem .ressalva li {
+	margin-top: var(--e1);
+	color: rgb(52 16 26 / .84);
+	font-size: var(--t-item);
+	text-wrap: balance;
+}
+
+.para-quem .ressalva h3 + ul {
+	margin-top: 1rem;
+}
+
+@media (max-width: 760px) {
+	.para-quem .convite {
+		--foto: 66vw;
+	}
+
+	.para-quem .carta {
+		--canto: 13vw;
+		padding-top: calc(var(--sobre) + var(--e5) + var(--e1));
+		padding-inline: calc(var(--canto) * .72);
+	}
+
+	/* a carta é comprida: menos giro para a folha não sair da tela */
+	.para-quem .carta::before {
+		rotate: 1.1deg;
+	}
+}
+
+
+/* ---------- 7. Quem conduz ---------- */
+.larissa {
+	--foto: clamp(17rem, min(52vw, 62svh), 30rem);
+}
+
+.larissa .anda-junto {
+	width: var(--foto);
+}
+
+.larissa .retrato {
+	--giro: -1.6deg;
+	--y: -1.5rem;
+	--g: 2deg;
+	--canto: calc(var(--foto) * .115);
+}
+
+/* mesmo lugar nas duas cópias: a clara fica atrás do papel, a marsala só existe em cima dele.
+   tamanho e desvio fazem a borda do papel passar entre as letras: L|arissa Bo|vo */
+.larissa .nome {
+	position: absolute;
+	z-index: -2;
+	top: calc(var(--foto) * .055);
+	left: 54%;
+	max-width: none;
+	margin: 0;
+	padding: 0 .12em .2em;
+	font: 400 calc(var(--foto) * .291)/1 var(--serif);
+	letter-spacing: -.03em;
+	white-space: nowrap;
+	translate: -50%;
+}
+
+.larissa .por-cima {
+	position: absolute;
+	z-index: 1;
+	inset: 0;
+	overflow: hidden;
+	color: var(--marsala);
+}
+
+/* enquanto o vidro escuro cobre a foto, o nome é claro; a luz da revelação (--luz, do revela.js)
+   passa e vai tingindo as letras de marsala */
+.larissa .retrato:has(.vidro) .por-cima .nome {
+	--ate: calc(var(--luz, 0) * 139% - 27%);
+	background: linear-gradient(100deg, var(--marsala) var(--ate), var(--dourado) calc(var(--ate) + 7%), var(--papel) calc(var(--ate) + 14%));
+	-webkit-background-clip: text;
+	background-clip: text;
+	color: transparent;
+	filter: drop-shadow(0 0 .06em rgb(52 8 18 / calc(.55 * (1 - var(--luz, 0)))));
+}
+
+.larissa .apoio {
+	margin-top: calc(var(--e5) + var(--foto) * .05);
+	font: 400 clamp(1.5rem, 1.3rem + .8vw, 2rem)/1.2 var(--serif);
+}
+
+.larissa .inclui {
+	margin-top: var(--e3);
+	text-wrap: balance;
+}
+
+/* o nome do método só quebra ao meio onde não couber inteiro */
+.larissa .inclui span {
+	display: inline-block;
+}
+
+/* a voz dela é toda em serifa; o fio separa a fala dos fatos */
+.larissa .fala {
+	max-width: 27em;
+	margin: var(--e4) 0 0;
+	font: 400 clamp(1.375rem, 1.28rem + .4vw, 1.625rem)/1.36 var(--serif);
+	text-wrap: balance;
+}
+
+.larissa .fala::before {
+	content: "✦";
+	display: block;
+	margin-bottom: var(--e4);
+	background:
+		linear-gradient(90deg, transparent, rgb(214 172 104 / .5)) 0 50% / calc(50% - 1.25rem) 1px no-repeat,
+		linear-gradient(-90deg, transparent, rgb(214 172 104 / .5)) 100% 50% / calc(50% - 1.25rem) 1px no-repeat;
+	color: var(--dourado);
+	font: 400 .875rem/1 var(--sans);
+}
+
+.larissa .fala p + p {
+	margin-top: var(--e2);
+}
+
+/* o ponto alto da fala, com a mesma luz dos títulos */
+.larissa .fala em {
+	display: block;
+	margin-top: var(--e3);
+	padding-bottom: .2em;
+	background: linear-gradient(#fffaf0 20%, #ecdcc2 92%);
+	-webkit-background-clip: text;
+	background-clip: text;
+	color: transparent;
+	font-size: var(--t-titulo-2);
+	line-height: 1.08;
+	letter-spacing: -.02em;
+}
+
+.larissa .botao {
+	margin-top: var(--e5);
+}
+
+@media (max-width: 760px) {
+	.larissa {
+		--foto: 64vw;
+	}
+
+	.larissa .inclui li {
+		padding-inline: .375rem;
+	}
+}
+
+
+/* ---------- 8. Perguntas frequentes ----------
+   cada pergunta fecha com um fio e uma estrela; a que abre vira um cartão de papel */
+.perguntas .sino {
+	width: 7rem;
+	margin-bottom: 1.5rem;
+}
+
+.perguntas .lista {
+	--abre: .5s cubic-bezier(.3, .7, .2, 1);
+	/* deixa a altura animar até auto; sem suporte, a resposta só abre na hora */
+	interpolate-size: allow-keywords;
+	width: min(100%, 44rem);
+	margin-top: max(3rem, var(--e5));
+}
+
+.perguntas details {
+	position: relative;
+	padding-inline: var(--e2);
+	transition: padding var(--abre), margin var(--abre);
+}
+
+.perguntas details[open] {
+	margin-block: var(--e2);
+	/* fixo: em tela baixa os passos encolhem e o texto encostaria no filete */
+	padding-block: 1.5rem 2.75rem;
+}
+
+.perguntas details:first-child {
+	margin-top: 0;
+}
+
+/* o cartão está sempre atrás e só aparece na pergunta aberta */
+.perguntas details::before {
+	content: "";
+	position: absolute;
+	z-index: -1;
+	inset: 0;
+	border: 3.5rem solid transparent;
+	border-image: url("/autoridade-7d/img/papel.svg") 100 fill / 1 stretch;
+	filter: var(--sombra);
+	opacity: 0;
+	transition: opacity .3s;
+}
+
+.perguntas details[open]::before {
+	opacity: 1;
+}
+
+.perguntas summary {
+	position: relative;
+	padding: 1.75rem 0 2rem;
+	list-style: none;
+	cursor: pointer;
+	-webkit-tap-highlight-color: transparent;
+}
+
+.perguntas summary::-webkit-details-marker {
+	display: none;
+}
+
+.perguntas h3 {
+	max-width: 21em;
+	margin-inline: auto;
+	font: 400 clamp(1.4375rem, 1.3rem + .6vw, 1.75rem)/1.2 var(--serif);
+	letter-spacing: -.01em;
+	text-wrap: balance;
+	transition: color .3s;
+}
+
+/* o fio some nas pontas e abre espaço para a estrela */
+.perguntas summary::before {
+	content: "";
+	position: absolute;
+	inset: auto 7% .5rem;
+	height: 1px;
+	background: linear-gradient(90deg, transparent, var(--dourado) 32% calc(50% - 1.25rem), transparent 0 calc(50% + 1.25rem), var(--dourado) 0 68%, transparent);
+}
+
+/* a estrela dos cantos da moldura, mais fina: fechada é um ✦, aberta gira e vira um x */
+.perguntas summary::after {
+	content: "";
+	position: absolute;
+	bottom: .5rem;
+	left: 50%;
+	width: 1.5rem;
+	aspect-ratio: 1;
+	translate: -50% 50%;
+	background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-7 -7 14 14'%3E%3Cpath fill='%23a87a3c' d='M0-7Q.4-.4 7 0 .4.4 0 7-.4.4-7 0-.4-.4 0-7Z'/%3E%3C/svg%3E") center / contain;
+	transition: rotate var(--abre), scale var(--abre);
+}
+
+.perguntas details[open] summary::after {
+	rotate: 135deg;
+	scale: 1.25;
+}
+
+.perguntas details[open] h3 {
+	color: var(--marsala);
+}
+
+@media (hover: hover) {
+	.perguntas summary:hover h3 {
+		color: var(--marsala);
+	}
+
+	.perguntas summary:hover::after {
+		scale: 1.35;
+	}
+}
+
+.perguntas summary:focus-visible {
+	outline: none;
+}
+
+/* o contorno fica no texto, para não riscar o fio e a estrela */
+.perguntas summary:focus-visible h3 {
+	outline: 2px solid var(--marsala);
+	outline-offset: .5rem;
+}
+
+.perguntas details p {
+	max-width: 32em;
+	margin-inline: auto;
+	padding-top: 1.25rem;
+	color: rgb(52 16 26 / .88);
+	letter-spacing: -.01em;
+	text-wrap: balance;
+}
+
+.perguntas details::details-content {
+	height: 0;
+	overflow: clip;
+	transition: height var(--abre), content-visibility .5s allow-discrete;
+}
+
+.perguntas details[open]::details-content {
+	height: auto;
+}
+
+@media (max-width: 760px) {
+	.perguntas .sino {
+		width: 6rem;
+	}
+
+	.perguntas details::before {
+		border-width: 2.75rem;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.perguntas .lista :is(details, summary, h3),
+	.perguntas .lista :is(details, summary)::before,
+	.perguntas .lista summary::after,
+	.perguntas .lista details::details-content {
+		transition: none;
+	}
+}
+
+
+/* ---------- 9. Chamada final e rodapé ----------
+   a capa ao contrário: as fotos abrem, o título e o botão fecham.
+   última dobra: não tem faixa embaixo, então o pé é só o do rodapé */
+.final {
+	--foto: clamp(20rem, 29vw, 26rem);
+	padding-bottom: calc(var(--e3) + env(safe-area-inset-bottom));
+}
+
+/* duas fotos em degrau, a da frente mais baixa; --cobre é quanto dela passa por cima da outra */
+.final .retratos {
+	--p: .5;
+	--cobre: calc(var(--foto) * .22);
+	display: flex;
+	justify-content: center;
+	align-items: flex-start;
+}
+
+.final .moldura {
+	flex: none;
+}
+
+.final .retrato-atras {
+	--giro: -5deg;
+	--x: calc(var(--foto) * -.08);
+	--y: 2rem;
+	--g: -3deg;
+	--de: 45%;
+	--canto: calc(var(--foto) * .12);
+	width: calc(var(--foto) * .94);
+	margin-right: calc(var(--cobre) * -1);
+}
+
+.final .retrato-frente {
+	--giro: 3deg;
+	--y: -2rem;
+	--g: 2deg;
+	z-index: 1;
+	width: var(--foto);
+	margin-top: calc(var(--foto) * .13);
+}
+
+/* a soma compensa a quina da foto torta, que desce além da caixa */
+.final h2 {
+	margin-top: calc(var(--e5) + var(--foto) * .06);
+}
+
+.final .resumo {
+	margin-top: var(--e3);
+	color: rgb(239 230 216 / .94);
+	font-size: var(--t-item);
+}
+
+.final .resumo span {
+	white-space: nowrap;
+}
+
+.final .resumo i {
+	margin: 0 .35em;
+	color: var(--dourado);
+	font-style: normal;
+}
+
+/* fio que some nas pontas, como o dos itens da capa, deitado */
+.final .rodape {
+	display: grid;
+	justify-items: center;
+	gap: 1rem;
+	width: min(100%, 34rem);
+	margin-top: var(--e6);
+	padding-top: var(--e3);
+	background: linear-gradient(90deg, transparent, rgb(214 172 104 / .5) 35% 65%, transparent) top / 100% 1px no-repeat;
+	color: rgb(239 230 216 / .8);
+	font-size: var(--t-item);
+}
+
+.final .rodape img {
+	width: 9.5rem;
+}
+
+@media (max-width: 760px) {
+	.final {
+		--foto: 50vw;
+	}
+
+	.final .retrato-atras {
+		--x: 0px;
+	}
+
+	.final .rodape img {
+		width: 7.5rem;
+	}
+
+	.final h2 em {
+		display: block;
+	}
+
+	/* duas linhas: a quebra cai no segundo ponto, que sai */
+	.final .resumo span:last-child {
+		display: block;
+	}
+
+	.final .resumo i:last-of-type {
+		display: none;
+	}
+}
